@@ -1,0 +1,6 @@
+{
+  "name": "Electrino EV — Kotdwara Mobility Hub",
+  "description": "Authorized Electrino EV showroom by Rawat Associates, Kotdwara. Full electric scooter database, price comparisons, offline charging station map with reviews, personalized EV quiz, auto-updating 3D festival themes, multi-language support, app link generator, and role-based admin analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,853 @@
+export type FestivalParticleType =
+  | 'fireworks'
+  | 'diyas'
+  | 'colors'
+  | 'snow'
+  | 'petals'
+  | 'lanterns'
+  | 'confetti'
+  | 'tricolor'
+  | 'stars'
+  | 'kites'
+  | 'hearts'
+  | 'leaves';
+
+export interface FestivalDefinition {
+  id: string;
+  name: string;
+  greetingEn: string;
+  greetingHi: string;
+  greetingEs: string;
+  greetingFr: string;
+  subMessage: string;
+  accentHex: string;
+  accentStrongHex: string;
+  bannerBgDark: string;
+  bannerBgLight: string;
+  particleType: FestivalParticleType;
+  fixedMonth?: number;
+  fixedDay?: number;
+  exactDatesByYear?: Record<number, string>;
+}
+
+export const FESTIVALS: FestivalDefinition[] = [
+  {
+    id: 'new-year',
+    name: 'New Year',
+    greetingEn: 'Happy New Year',
+    greetingHi: 'नव वर्ष की हार्दिक शुभकामनाएँ',
+    greetingEs: 'Feliz Año Nuevo',
+    greetingFr: 'Bonne Année',
+    subMessage: 'Wishing you a cleaner, brighter, zero-emission year ahead.',
+    accentHex: '#F59E0B',
+    accentStrongHex: '#D97706',
+    bannerBgDark: 'rgba(180, 83, 9, 0.24)',
+    bannerBgLight: 'rgba(254, 243, 199, 0.94)',
+    particleType: 'fireworks',
+    fixedMonth: 1,
+    fixedDay: 1,
+  },
+  {
+    id: 'lohri',
+    name: 'Lohri',
+    greetingEn: 'Happy Lohri',
+    greetingHi: 'लोहड़ी की लख-लख बधाइयाँ',
+    greetingEs: 'Feliz Lohri',
+    greetingFr: 'Joyeux Lohri',
+    subMessage: 'May warmth, joy, and bright rides light up your winter evening.',
+    accentHex: '#EA580C',
+    accentStrongHex: '#C2410C',
+    bannerBgDark: 'rgba(194, 65, 12, 0.24)',
+    bannerBgLight: 'rgba(255, 237, 213, 0.94)',
+    particleType: 'lanterns',
+    fixedMonth: 1,
+    fixedDay: 13,
+  },
+  {
+    id: 'makar-sankranti',
+    name: 'Makar Sankranti & Pongal',
+    greetingEn: 'Happy Makar Sankranti & Pongal',
+    greetingHi: 'मकर संक्रांति और पोंगल की शुभकामनाएँ',
+    greetingEs: 'Feliz Makar Sankranti',
+    greetingFr: 'Joyeux Makar Sankranti',
+    subMessage: 'May harvest prosperity and smooth electric rides soar high like kites.',
+    accentHex: '#0284C7',
+    accentStrongHex: '#EA580C',
+    bannerBgDark: 'rgba(2, 132, 199, 0.22)',
+    bannerBgLight: 'rgba(224, 242, 254, 0.94)',
+    particleType: 'kites',
+    fixedMonth: 1,
+    fixedDay: 14,
+  },
+  {
+    id: 'republic-day',
+    name: 'Republic Day',
+    greetingEn: 'Happy Republic Day',
+    greetingHi: 'गणतंत्र दिवस की हार्दिक शुभकामनाएँ',
+    greetingEs: 'Feliz Día de la República',
+    greetingFr: 'Joyeuse Fête de la République',
+    subMessage: 'Celebrating India’s proud clean electric future.',
+    accentHex: '#EA580C',
+    accentStrongHex: '#15803D',
+    bannerBgDark: 'rgba(234, 88, 12, 0.18)',
+    bannerBgLight: 'rgba(255, 247, 237, 0.95)',
+    particleType: 'tricolor',
+    fixedMonth: 1,
+    fixedDay: 26,
+  },
+  {
+    id: 'basant-panchami',
+    name: 'Basant Panchami',
+    greetingEn: 'Happy Basant Panchami',
+    greetingHi: 'वसंत पंचमी की हार्दिक शुभकामनाएँ',
+    greetingEs: 'Feliz Basant Panchami',
+    greetingFr: 'Joyeux Basant Panchami',
+    subMessage: 'Welcoming spring, wisdom, and golden beginnings.',
+    accentHex: '#EAB308',
+    accentStrongHex: '#CA8A04',
+    bannerBgDark: 'rgba(202, 138, 4, 0.24)',
+    bannerBgLight: 'rgba(254, 249, 195, 0.95)',
+    particleType: 'kites',
+    exactDatesByYear: {
+      2025: '2025-02-02', 2026: '2026-01-23', 2027: '2027-02-11', 2028: '2028-01-31',
+      2029: '2029-02-18', 2030: '2030-02-07', 2031: '2031-01-28', 2032: '2032-02-15',
+      2033: '2033-02-04', 2034: '2034-01-24', 2035: '2035-02-12', 2036: '2036-02-01',
+      2037: '2037-01-20', 2038: '2038-02-09', 2039: '2039-01-29', 2040: '2040-02-17',
+    },
+  },
+  {
+    id: 'valentines-day',
+    name: "Valentine's Day",
+    greetingEn: "Happy Valentine's Day",
+    greetingHi: 'वैलेंटाइन डे की शुभकामनाएँ',
+    greetingEs: 'Feliz Día de San Valentín',
+    greetingFr: 'Joyeuse Saint-Valentin',
+    subMessage: 'Celebrate love, warmth, and smooth rides together.',
+    accentHex: '#E11D48',
+    accentStrongHex: '#BE123C',
+    bannerBgDark: 'rgba(225, 29, 72, 0.22)',
+    bannerBgLight: 'rgba(255, 228, 230, 0.94)',
+    particleType: 'hearts',
+    fixedMonth: 2,
+    fixedDay: 14,
+  },
+  {
+    id: 'maha-shivratri',
+    name: 'Maha Shivratri',
+    greetingEn: 'Happy Maha Shivratri',
+    greetingHi: 'महाशिवरात्रि की हार्दिक शुभकामनाएँ',
+    greetingEs: 'Feliz Maha Shivratri',
+    greetingFr: 'Joyeux Maha Shivratri',
+    subMessage: 'May peace, strength, and positivity guide every journey.',
+    accentHex: '#6366F1',
+    accentStrongHex: '#4338CA',
+    bannerBgDark: 'rgba(79, 70, 229, 0.24)',
+    bannerBgLight: 'rgba(224, 231, 255, 0.94)',
+    particleType: 'stars',
+    exactDatesByYear: {
+      2025: '2025-02-26', 2026: '2026-02-15', 2027: '2027-03-06', 2028: '2028-02-23',
+      2029: '2029-02-12', 2030: '2030-03-02', 2031: '2031-02-20', 2032: '2032-02-10',
+      2033: '2033-02-27', 2034: '2034-02-17', 2035: '2035-03-07', 2036: '2036-02-25',
+      2037: '2037-02-13', 2038: '2038-03-04', 2039: '2039-02-21', 2040: '2040-02-11',
+    },
+  },
+  {
+    id: 'womens-day',
+    name: "International Women's Day",
+    greetingEn: "Happy Women's Day",
+    greetingHi: 'अंतर्राष्ट्रीय महिला दिवस की शुभकामनाएँ',
+    greetingEs: 'Feliz Día de la Mujer',
+    greetingFr: 'Joyeuse Journée des Femmes',
+    subMessage: 'Celebrating fearless women riding forward every day.',
+    accentHex: '#A855F7',
+    accentStrongHex: '#7E22CE',
+    bannerBgDark: 'rgba(147, 51, 234, 0.22)',
+    bannerBgLight: 'rgba(243, 232, 255, 0.94)',
+    particleType: 'petals',
+    fixedMonth: 3,
+    fixedDay: 8,
+  },
+  {
+    id: 'holi',
+    name: 'Holi',
+    greetingEn: 'Happy Holi',
+    greetingHi: 'होली की रंग-बिरंगी शुभकामनाएँ',
+    greetingEs: 'Feliz Holi',
+    greetingFr: 'Joyeux Holi',
+    subMessage: 'May your journeys overflow with vibrant colors, laughter, and green energy.',
+    accentHex: '#DB2777',
+    accentStrongHex: '#BE185D',
+    bannerBgDark: 'rgba(219, 39, 119, 0.22)',
+    bannerBgLight: 'rgba(252, 231, 243, 0.94)',
+    particleType: 'colors',
+    exactDatesByYear: {
+      2025: '2025-03-14', 2026: '2026-03-04', 2027: '2027-03-22', 2028: '2028-03-11',
+      2029: '2029-03-01', 2030: '2030-03-20', 2031: '2031-03-09', 2032: '2032-03-27',
+      2033: '2033-03-16', 2034: '2034-03-06', 2035: '2035-03-24', 2036: '2036-03-12',
+      2037: '2037-03-02', 2038: '2038-03-21', 2039: '2039-03-10', 2040: '2040-03-28',
+    },
+  },
+  {
+    id: 'gudi-padwa',
+    name: 'Gudi Padwa & Ugadi',
+    greetingEn: 'Happy Gudi Padwa & Ugadi',
+    greetingHi: 'गुड़ी पड़वा और उगादी की शुभकामनाएँ',
+    greetingEs: 'Feliz Ugadi y Gudi Padwa',
+    greetingFr: 'Joyeux Ugadi et Gudi Padwa',
+    subMessage: 'New beginnings filled with health, happiness, and prosperity.',
+    accentHex: '#EA580C',
+    accentStrongHex: '#65A30D',
+    bannerBgDark: 'rgba(234, 88, 12, 0.22)',
+    bannerBgLight: 'rgba(255, 237, 213, 0.94)',
+    particleType: 'leaves',
+    exactDatesByYear: {
+      2025: '2025-03-30', 2026: '2026-03-19', 2027: '2027-04-07', 2028: '2028-03-27',
+      2029: '2029-03-15', 2030: '2030-04-03', 2031: '2031-03-24', 2032: '2032-04-11',
+      2033: '2033-03-31', 2034: '2034-03-20', 2035: '2035-04-08', 2036: '2036-03-28',
+      2037: '2037-03-17', 2038: '2038-04-05', 2039: '2039-03-26', 2040: '2040-04-13',
+    },
+  },
+  {
+    id: 'chaitra-navratri',
+    name: 'Chaitra Navratri',
+    greetingEn: 'Happy Chaitra Navratri',
+    greetingHi: 'चैत्र नवरात्रि की हार्दिक शुभकामनाएँ',
+    greetingEs: 'Feliz Chaitra Navratri',
+    greetingFr: 'Joyeux Chaitra Navratri',
+    subMessage: 'Wishing nine auspicious days of devotion, joy, and new milestones.',
+    accentHex: '#DC2626',
+    accentStrongHex: '#D97706',
+    bannerBgDark: 'rgba(220, 38, 38, 0.22)',
+    bannerBgLight: 'rgba(254, 226, 226, 0.94)',
+    particleType: 'petals',
+    exactDatesByYear: {
+      2025: '2025-03-30', 2026: '2026-03-19', 2027: '2027-04-07', 2028: '2028-03-27',
+      2029: '2029-03-15', 2030: '2030-04-03', 2031: '2031-03-24', 2032: '2032-04-11',
+      2033: '2033-03-31', 2034: '2034-03-20', 2035: '2035-04-08', 2036: '2036-03-28',
+      2037: '2037-03-17', 2038: '2038-04-05', 2039: '2039-03-26', 2040: '2040-04-13',
+    },
+  },
+  {
+    id: 'ram-navami',
+    name: 'Ram Navami',
+    greetingEn: 'Happy Ram Navami',
+    greetingHi: 'रामनवमी की हार्दिक शुभकामनाएँ',
+    greetingEs: 'Feliz Ram Navami',
+    greetingFr: 'Joyeux Ram Navami',
+    subMessage: 'May righteousness, harmony, and blessings light your path.',
+    accentHex: '#F97316',
+    accentStrongHex: '#C2410C',
+    bannerBgDark: 'rgba(234, 88, 12, 0.22)',
+    bannerBgLight: 'rgba(255, 237, 213, 0.94)',
+    particleType: 'petals',
+    exactDatesByYear: {
+      2025: '2025-04-06', 2026: '2026-03-26', 2027: '2027-04-15', 2028: '2028-04-03',
+      2029: '2029-03-23', 2030: '2030-04-11', 2031: '2031-04-01', 2032: '2032-04-19',
+      2033: '2033-04-08', 2034: '2034-03-28', 2035: '2035-04-16', 2036: '2036-04-05',
+      2037: '2037-03-25', 2038: '2038-04-13', 2039: '2039-04-02', 2040: '2040-04-20',
+    },
+  },
+  {
+    id: 'baisakhi',
+    name: 'Baisakhi',
+    greetingEn: 'Happy Baisakhi',
+    greetingHi: 'बैसाखी की लख-लख बधाइयाँ',
+    greetingEs: 'Feliz Baisakhi',
+    greetingFr: 'Joyeux Baisakhi',
+    subMessage: 'Celebrating harvest abundance, energy, and bright futures.',
+    accentHex: '#D97706',
+    accentStrongHex: '#B45309',
+    bannerBgDark: 'rgba(217, 119, 6, 0.24)',
+    bannerBgLight: 'rgba(254, 243, 199, 0.94)',
+    particleType: 'leaves',
+    fixedMonth: 4,
+    fixedDay: 14,
+  },
+  {
+    id: 'mahavir-jayanti',
+    name: 'Mahavir Jayanti',
+    greetingEn: 'Happy Mahavir Jayanti',
+    greetingHi: 'महावीर जयंती की हार्दिक शुभकामनाएँ',
+    greetingEs: 'Feliz Mahavir Jayanti',
+    greetingFr: 'Joyeux Mahavir Jayanti',
+    subMessage: 'Spreading peace, compassion, and mindful green mobility.',
+    accentHex: '#F59E0B',
+    accentStrongHex: '#15803D',
+    bannerBgDark: 'rgba(245, 158, 11, 0.2)',
+    bannerBgLight: 'rgba(254, 249, 195, 0.94)',
+    particleType: 'stars',
+    exactDatesByYear: {
+      2025: '2025-04-10', 2026: '2026-03-31', 2027: '2027-04-19', 2028: '2028-04-07',
+      2029: '2029-03-27', 2030: '2030-04-15', 2031: '2031-04-04', 2032: '2032-04-23',
+      2033: '2033-04-12', 2034: '2034-04-01', 2035: '2035-04-20', 2036: '2036-04-09',
+      2037: '2037-03-29', 2038: '2038-04-17', 2039: '2039-04-06', 2040: '2040-04-24',
+    },
+  },
+  {
+    id: 'hanuman-jayanti',
+    name: 'Hanuman Jayanti',
+    greetingEn: 'Happy Hanuman Jayanti',
+    greetingHi: 'हनुमान जयंती की हार्दिक शुभकामनाएँ',
+    greetingEs: 'Feliz Hanuman Jayanti',
+    greetingFr: 'Joyeux Hanuman Jayanti',
+    subMessage: 'Strength, devotion, and courage for every road ahead.',
+    accentHex: '#EA580C',
+    accentStrongHex: '#B91C1C',
+    bannerBgDark: 'rgba(234, 88, 12, 0.24)',
+    bannerBgLight: 'rgba(255, 237, 213, 0.94)',
+    particleType: 'diyas',
+    exactDatesByYear: {
+      2025: '2025-04-12', 2026: '2026-04-02', 2027: '2027-04-20', 2028: '2028-04-09',
+      2029: '2029-03-29', 2030: '2030-04-17', 2031: '2031-04-06', 2032: '2032-04-25',
+      2033: '2033-04-14', 2034: '2034-04-03', 2035: '2035-04-22', 2036: '2036-04-11',
+      2037: '2037-03-31', 2038: '2038-04-19', 2039: '2039-04-08', 2040: '2040-04-26',
+    },
+  },
+  {
+    id: 'easter',
+    name: 'Easter',
+    greetingEn: 'Happy Easter',
+    greetingHi: 'ईस्टर की हार्दिक शुभकामनाएँ',
+    greetingEs: 'Felices Pascuas',
+    greetingFr: 'Joyeuses Pâques',
+    subMessage: 'Wishing hope, renewal, and bright spring journeys.',
+    accentHex: '#10B981',
+    accentStrongHex: '#8B5CF6',
+    bannerBgDark: 'rgba(139, 92, 246, 0.22)',
+    bannerBgLight: 'rgba(237, 233, 254, 0.94)',
+    particleType: 'confetti',
+    exactDatesByYear: {
+      2025: '2025-04-20', 2026: '2026-04-05', 2027: '2027-03-28', 2028: '2028-04-16',
+      2029: '2029-04-01', 2030: '2030-04-21', 2031: '2031-04-13', 2032: '2032-03-28',
+      2033: '2033-04-17', 2034: '2034-04-09', 2035: '2035-03-25', 2036: '2036-04-13',
+      2037: '2037-04-05', 2038: '2038-04-25', 2039: '2039-04-10', 2040: '2040-04-01',
+    },
+  },
+  {
+    id: 'eid',
+    name: 'Eid ul-Fitr',
+    greetingEn: 'Eid Mubarak',
+    greetingHi: 'ईद मुबारक',
+    greetingEs: 'Eid Mubarak',
+    greetingFr: 'Aïd Moubarak',
+    subMessage: 'Wishing peace, gratitude, and joyful celebrations to you and your loved ones.',
+    accentHex: '#10B981',
+    accentStrongHex: '#047857',
+    bannerBgDark: 'rgba(6, 95, 70, 0.28)',
+    bannerBgLight: 'rgba(209, 250, 229, 0.94)',
+    particleType: 'stars',
+    exactDatesByYear: {
+      2025: '2025-03-31', 2026: '2026-03-20', 2027: '2027-03-10', 2028: '2028-02-27',
+      2029: '2029-02-15', 2030: '2030-02-05', 2031: '2031-01-25', 2032: '2032-01-14',
+      2033: '2033-01-03', 2034: '2034-12-13', 2035: '2035-12-02', 2036: '2036-11-20',
+      2037: '2037-11-09', 2038: '2038-10-29', 2039: '2039-10-19', 2040: '2040-10-08',
+    },
+  },
+  {
+    id: 'buddha-purnima',
+    name: 'Buddha Purnima',
+    greetingEn: 'Happy Buddha Purnima',
+    greetingHi: 'बुद्ध पूर्णिमा की हार्दिक शुभकामनाएँ',
+    greetingEs: 'Feliz Vesak / Buddha Purnima',
+    greetingFr: 'Joyeux Buddha Purnima',
+    subMessage: 'May serenity, clarity, and gentle journeys bless your day.',
+    accentHex: '#0EA5E9',
+    accentStrongHex: '#F59E0B',
+    bannerBgDark: 'rgba(14, 165, 233, 0.22)',
+    bannerBgLight: 'rgba(224, 242, 254, 0.94)',
+    particleType: 'lanterns',
+    exactDatesByYear: {
+      2025: '2025-05-12', 2026: '2026-05-01', 2027: '2027-05-20', 2028: '2028-05-08',
+      2029: '2029-05-27', 2030: '2030-05-16', 2031: '2031-05-06', 2032: '2032-05-24',
+      2033: '2033-05-13', 2034: '2034-05-03', 2035: '2035-05-22', 2036: '2036-05-10',
+      2037: '2037-04-30', 2038: '2038-05-18', 2039: '2039-05-07', 2040: '2040-05-25',
+    },
+  },
+  {
+    id: 'eid-ul-adha',
+    name: 'Eid ul-Adha (Bakrid)',
+    greetingEn: 'Eid ul-Adha Mubarak',
+    greetingHi: 'ईद-उल-अज़हा (बकरीद) मुबारक',
+    greetingEs: 'Eid ul-Adha Mubarak',
+    greetingFr: 'Aïd al-Adha Moubarak',
+    subMessage: 'Wishing harmony, generosity, and joyful gatherings.',
+    accentHex: '#059669',
+    accentStrongHex: '#047857',
+    bannerBgDark: 'rgba(5, 150, 105, 0.24)',
+    bannerBgLight: 'rgba(209, 250, 229, 0.94)',
+    particleType: 'lanterns',
+    exactDatesByYear: {
+      2025: '2025-06-07', 2026: '2026-05-27', 2027: '2027-05-17', 2028: '2028-05-05',
+      2029: '2029-04-24', 2030: '2030-04-14', 2031: '2031-04-03', 2032: '2032-03-22',
+      2033: '2033-03-11', 2034: '2034-03-01', 2035: '2035-02-18', 2036: '2036-02-07',
+      2037: '2037-01-26', 2038: '2038-01-16', 2039: '2039-01-05', 2040: '2040-12-14',
+    },
+  },
+  {
+    id: 'environment-day',
+    name: 'World Environment Day',
+    greetingEn: 'Happy World Environment Day',
+    greetingHi: 'विश्व पर्यावरण दिवस की शुभकामनाएँ',
+    greetingEs: 'Feliz Día del Medio Ambiente',
+    greetingFr: 'Bonne Journée de l’Environnement',
+    subMessage: 'Every electric kilometer protects our hills and air.',
+    accentHex: '#16A34A',
+    accentStrongHex: '#15803D',
+    bannerBgDark: 'rgba(22, 163, 74, 0.24)',
+    bannerBgLight: 'rgba(220, 252, 231, 0.94)',
+    particleType: 'leaves',
+    fixedMonth: 6,
+    fixedDay: 5,
+  },
+  {
+    id: 'yoga-day',
+    name: 'International Yoga Day',
+    greetingEn: 'Happy International Yoga Day',
+    greetingHi: 'अंतर्राष्ट्रीय योग दिवस की शुभकामनाएँ',
+    greetingEs: 'Feliz Día del Yoga',
+    greetingFr: 'Bonne Journée du Yoga',
+    subMessage: 'Balance mind, body, and clean electric living.',
+    accentHex: '#14B8A6',
+    accentStrongHex: '#0F766E',
+    bannerBgDark: 'rgba(20, 184, 166, 0.22)',
+    bannerBgLight: 'rgba(204, 251, 241, 0.94)',
+    particleType: 'stars',
+    fixedMonth: 6,
+    fixedDay: 21,
+  },
+  {
+    id: 'raksha-bandhan',
+    name: 'Raksha Bandhan',
+    greetingEn: 'Happy Raksha Bandhan',
+    greetingHi: 'रक्षाबंधन की हार्दिक शुभकामनाएँ',
+    greetingEs: 'Feliz Raksha Bandhan',
+    greetingFr: 'Joyeux Raksha Bandhan',
+    subMessage: 'Celebrating bonds of trust, protection, and thoughtful rides together.',
+    accentHex: '#E11D48',
+    accentStrongHex: '#BE123C',
+    bannerBgDark: 'rgba(190, 18, 60, 0.22)',
+    bannerBgLight: 'rgba(255, 228, 230, 0.94)',
+    particleType: 'petals',
+    exactDatesByYear: {
+      2025: '2025-08-09', 2026: '2026-08-28', 2027: '2027-08-17', 2028: '2028-08-05',
+      2029: '2029-08-24', 2030: '2030-08-13', 2031: '2031-08-03', 2032: '2032-08-21',
+      2033: '2033-08-10', 2034: '2034-08-29', 2035: '2035-08-18', 2036: '2036-08-07',
+      2037: '2037-08-25', 2038: '2038-08-15', 2039: '2039-08-04', 2040: '2040-08-22',
+    },
+  },
+  {
+    id: 'independence-day',
+    name: 'Independence Day',
+    greetingEn: 'Happy Independence Day',
+    greetingHi: 'स्वतंत्रता दिवस की हार्दिक शुभकामनाएँ',
+    greetingEs: 'Feliz Día de la Independencia',
+    greetingFr: 'Bonne Fête de l’Indépendance',
+    subMessage: 'Drive toward energy independence with clean electric mobility.',
+    accentHex: '#16A34A',
+    accentStrongHex: '#EA580C',
+    bannerBgDark: 'rgba(22, 163, 74, 0.22)',
+    bannerBgLight: 'rgba(240, 253, 244, 0.95)',
+    particleType: 'tricolor',
+    fixedMonth: 8,
+    fixedDay: 15,
+  },
+  {
+    id: 'janmashtami',
+    name: 'Janmashtami',
+    greetingEn: 'Happy Janmashtami',
+    greetingHi: 'श्री कृष्ण जन्माष्टमी की हार्दिक शुभकामनाएँ',
+    greetingEs: 'Feliz Janmashtami',
+    greetingFr: 'Joyeux Janmashtami',
+    subMessage: 'Joy, melody, and blessings for you and your family.',
+    accentHex: '#2563EB',
+    accentStrongHex: '#F59E0B',
+    bannerBgDark: 'rgba(37, 99, 235, 0.24)',
+    bannerBgLight: 'rgba(219, 234, 254, 0.94)',
+    particleType: 'stars',
+    exactDatesByYear: {
+      2025: '2025-08-16', 2026: '2026-09-04', 2027: '2027-08-25', 2028: '2028-08-13',
+      2029: '2029-09-01', 2030: '2030-08-21', 2031: '2031-08-10', 2032: '2032-08-28',
+      2033: '2033-08-17', 2034: '2034-09-06', 2035: '2035-08-26', 2036: '2036-08-14',
+      2037: '2037-09-02', 2038: '2038-08-23', 2039: '2039-08-12', 2040: '2040-08-30',
+    },
+  },
+  {
+    id: 'onam',
+    name: 'Onam',
+    greetingEn: 'Happy Onam',
+    greetingHi: 'ओणम की हार्दिक शुभकामनाएँ',
+    greetingEs: 'Feliz Onam',
+    greetingFr: 'Joyeux Onam',
+    subMessage: 'Celebrating floral beauty, abundance, and unity.',
+    accentHex: '#F59E0B',
+    accentStrongHex: '#15803D',
+    bannerBgDark: 'rgba(245, 158, 11, 0.22)',
+    bannerBgLight: 'rgba(254, 243, 199, 0.94)',
+    particleType: 'petals',
+    exactDatesByYear: {
+      2025: '2025-09-05', 2026: '2026-08-26', 2027: '2027-09-12', 2028: '2028-09-01',
+      2029: '2029-08-22', 2030: '2030-09-10', 2031: '2031-08-30', 2032: '2032-09-17',
+      2033: '2033-09-06', 2034: '2034-08-27', 2035: '2035-09-14', 2036: '2036-09-03',
+      2037: '2037-08-24', 2038: '2038-09-11', 2039: '2039-09-01', 2040: '2040-09-19',
+    },
+  },
+  {
+    id: 'teachers-day',
+    name: "Teachers' Day",
+    greetingEn: "Happy Teachers' Day",
+    greetingHi: 'शिक्षक दिवस की हार्दिक शुभकामनाएँ',
+    greetingEs: 'Feliz Día del Maestro',
+    greetingFr: 'Bonne Fête des Enseignants',
+    subMessage: 'Honoring mentors who light up every path.',
+    accentHex: '#0284C7',
+    accentStrongHex: '#0369A1',
+    bannerBgDark: 'rgba(2, 132, 199, 0.2)',
+    bannerBgLight: 'rgba(224, 242, 254, 0.94)',
+    particleType: 'confetti',
+    fixedMonth: 9,
+    fixedDay: 5,
+  },
+  {
+    id: 'ganesh-chaturthi',
+    name: 'Ganesh Chaturthi',
+    greetingEn: 'Happy Ganesh Chaturthi',
+    greetingHi: 'गणेश चतुर्थी की हार्दिक शुभकामनाएँ',
+    greetingEs: 'Feliz Ganesh Chaturthi',
+    greetingFr: 'Joyeux Ganesh Chaturthi',
+    subMessage: 'Ganpati Bappa Morya — wishing auspicious new rides and prosperity.',
+    accentHex: '#EA580C',
+    accentStrongHex: '#DC2626',
+    bannerBgDark: 'rgba(234, 88, 12, 0.24)',
+    bannerBgLight: 'rgba(255, 237, 213, 0.94)',
+    particleType: 'diyas',
+    exactDatesByYear: {
+      2025: '2025-08-27', 2026: '2026-09-14', 2027: '2027-09-04', 2028: '2028-08-23',
+      2029: '2029-09-11', 2030: '2030-09-01', 2031: '2031-08-21', 2032: '2032-09-08',
+      2033: '2033-08-28', 2034: '2034-09-16', 2035: '2035-09-05', 2036: '2036-08-25',
+      2037: '2037-09-13', 2038: '2038-09-02', 2039: '2039-08-22', 2040: '2040-09-10',
+    },
+  },
+  {
+    id: 'gandhi-jayanti',
+    name: 'Gandhi Jayanti',
+    greetingEn: 'Remembering Mahatma Gandhi',
+    greetingHi: 'गांधी जयंती पर शत्-शत् नमन',
+    greetingEs: 'Recordando a Mahatma Gandhi',
+    greetingFr: 'En hommage à Mahatma Gandhi',
+    subMessage: 'Clean, simple, and sustainable living for a better tomorrow.',
+    accentHex: '#15803D',
+    accentStrongHex: '#EA580C',
+    bannerBgDark: 'rgba(21, 128, 61, 0.2)',
+    bannerBgLight: 'rgba(240, 253, 244, 0.95)',
+    particleType: 'tricolor',
+    fixedMonth: 10,
+    fixedDay: 2,
+  },
+  {
+    id: 'sharad-navratri',
+    name: 'Sharad Navratri',
+    greetingEn: 'Happy Sharad Navratri',
+    greetingHi: 'शारदीय नवरात्रि की हार्दिक शुभकामनाएँ',
+    greetingEs: 'Feliz Sharad Navratri',
+    greetingFr: 'Joyeux Sharad Navratri',
+    subMessage: 'Nine festive nights of joy, dance, and celebration.',
+    accentHex: '#E11D48',
+    accentStrongHex: '#F59E0B',
+    bannerBgDark: 'rgba(225, 29, 72, 0.22)',
+    bannerBgLight: 'rgba(255, 228, 230, 0.94)',
+    particleType: 'diyas',
+    exactDatesByYear: {
+      2025: '2025-09-22', 2026: '2026-10-11', 2027: '2027-09-30', 2028: '2028-09-19',
+      2029: '2029-10-08', 2030: '2030-09-27', 2031: '2031-10-16', 2032: '2032-10-04',
+      2033: '2033-09-24', 2034: '2034-10-13', 2035: '2035-10-02', 2036: '2036-09-21',
+      2037: '2037-10-09', 2038: '2038-09-29', 2039: '2039-09-18', 2040: '2040-10-06',
+    },
+  },
+  {
+    id: 'dussehra',
+    name: 'Dussehra',
+    greetingEn: 'Happy Dussehra',
+    greetingHi: 'विजयादशमी की हार्दिक शुभकामनाएँ',
+    greetingEs: 'Feliz Dussehra',
+    greetingFr: 'Joyeux Dussehra',
+    subMessage: 'Victory of clarity, innovation, and clean energy on every road.',
+    accentHex: '#D97706',
+    accentStrongHex: '#B45309',
+    bannerBgDark: 'rgba(217, 119, 6, 0.24)',
+    bannerBgLight: 'rgba(254, 243, 199, 0.94)',
+    particleType: 'petals',
+    exactDatesByYear: {
+      2025: '2025-10-02', 2026: '2026-10-20', 2027: '2027-10-09', 2028: '2028-09-27',
+      2029: '2029-10-17', 2030: '2030-10-06', 2031: '2031-10-25', 2032: '2032-10-13',
+      2033: '2033-10-03', 2034: '2034-10-22', 2035: '2035-10-11', 2036: '2036-09-30',
+      2037: '2037-10-18', 2038: '2038-10-08', 2039: '2039-09-27', 2040: '2040-10-15',
+    },
+  },
+  {
+    id: 'karwa-chauth',
+    name: 'Karwa Chauth',
+    greetingEn: 'Happy Karwa Chauth',
+    greetingHi: 'करवा चौथ की हार्दिक शुभकामनाएँ',
+    greetingEs: 'Feliz Karwa Chauth',
+    greetingFr: 'Joyeux Karwa Chauth',
+    subMessage: 'Wishing love, togetherness, and endless happiness.',
+    accentHex: '#BE123C',
+    accentStrongHex: '#E11D48',
+    bannerBgDark: 'rgba(190, 18, 60, 0.24)',
+    bannerBgLight: 'rgba(255, 228, 230, 0.94)',
+    particleType: 'hearts',
+    exactDatesByYear: {
+      2025: '2025-10-10', 2026: '2026-10-29', 2027: '2027-10-18', 2028: '2028-10-06',
+      2029: '2029-10-25', 2030: '2030-10-15', 2031: '2031-11-03', 2032: '2032-10-22',
+      2033: '2033-10-11', 2034: '2034-10-30', 2035: '2035-10-19', 2036: '2036-10-08',
+      2037: '2037-10-27', 2038: '2038-10-16', 2039: '2039-10-06', 2040: '2040-10-24',
+    },
+  },
+  {
+    id: 'halloween',
+    name: 'Halloween',
+    greetingEn: 'Happy Halloween',
+    greetingHi: 'हैप्पी हैलोवीन',
+    greetingEs: 'Feliz Halloween',
+    greetingFr: 'Joyeux Halloween',
+    subMessage: 'Glowing lanterns and spooky-good festive deals!',
+    accentHex: '#F97316',
+    accentStrongHex: '#7C3AED',
+    bannerBgDark: 'rgba(249, 115, 22, 0.22)',
+    bannerBgLight: 'rgba(255, 237, 213, 0.94)',
+    particleType: 'lanterns',
+    fixedMonth: 10,
+    fixedDay: 31,
+  },
+  {
+    id: 'dhanteras',
+    name: 'Dhanteras',
+    greetingEn: 'Happy Dhanteras',
+    greetingHi: 'धनतेरस की हार्दिक शुभकामनाएँ',
+    greetingEs: 'Feliz Dhanteras',
+    greetingFr: 'Joyeux Dhanteras',
+    subMessage: 'Auspicious day to bring home prosperity and a new electric ride.',
+    accentHex: '#D97706',
+    accentStrongHex: '#F59E0B',
+    bannerBgDark: 'rgba(217, 119, 6, 0.26)',
+    bannerBgLight: 'rgba(254, 243, 199, 0.96)',
+    particleType: 'stars',
+    exactDatesByYear: {
+      2025: '2025-10-18', 2026: '2026-11-06', 2027: '2027-10-27', 2028: '2028-10-15',
+      2029: '2029-11-03', 2030: '2030-10-24', 2031: '2031-11-12', 2032: '2032-10-31',
+      2033: '2033-10-20', 2034: '2034-11-08', 2035: '2035-10-28', 2036: '2036-10-17',
+      2037: '2037-11-05', 2038: '2038-10-25', 2039: '2039-10-15', 2040: '2040-11-02',
+    },
+  },
+  {
+    id: 'diwali',
+    name: 'Diwali',
+    greetingEn: 'Happy Diwali',
+    greetingHi: 'दीपावली की हार्दिक शुभकामनाएँ',
+    greetingEs: 'Feliz Diwali',
+    greetingFr: 'Joyeux Diwali',
+    subMessage: 'Lighting up every home and highway with clean electric power.',
+    accentHex: '#F59E0B',
+    accentStrongHex: '#B45309',
+    bannerBgDark: 'rgba(217, 119, 6, 0.26)',
+    bannerBgLight: 'rgba(254, 243, 199, 0.96)',
+    particleType: 'diyas',
+    exactDatesByYear: {
+      2025: '2025-10-20', 2026: '2026-11-08', 2027: '2027-10-29', 2028: '2028-10-17',
+      2029: '2029-11-05', 2030: '2030-10-26', 2031: '2031-11-14', 2032: '2032-11-02',
+      2033: '2033-10-22', 2034: '2034-11-10', 2035: '2035-10-30', 2036: '2036-10-19',
+      2037: '2037-11-07', 2038: '2038-10-27', 2039: '2039-10-17', 2040: '2040-11-04',
+    },
+  },
+  {
+    id: 'bhai-dooj',
+    name: 'Bhai Dooj',
+    greetingEn: 'Happy Bhai Dooj',
+    greetingHi: 'भाई दूज की हार्दिक शुभकामनाएँ',
+    greetingEs: 'Feliz Bhai Dooj',
+    greetingFr: 'Joyeux Bhai Dooj',
+    subMessage: 'Celebrating lifelong bonds of care and joy.',
+    accentHex: '#F97316',
+    accentStrongHex: '#DB2777',
+    bannerBgDark: 'rgba(249, 115, 22, 0.22)',
+    bannerBgLight: 'rgba(255, 237, 213, 0.94)',
+    particleType: 'hearts',
+    exactDatesByYear: {
+      2025: '2025-10-23', 2026: '2026-11-11', 2027: '2027-10-31', 2028: '2028-10-19',
+      2029: '2029-11-07', 2030: '2030-10-28', 2031: '2031-11-16', 2032: '2032-11-04',
+      2033: '2033-10-24', 2034: '2034-11-12', 2035: '2035-11-01', 2036: '2036-10-21',
+      2037: '2037-11-09', 2038: '2038-10-29', 2039: '2039-10-19', 2040: '2040-11-06',
+    },
+  },
+  {
+    id: 'chhath-puja',
+    name: 'Chhath Puja',
+    greetingEn: 'Happy Chhath Puja',
+    greetingHi: 'छठ पूजा की हार्दिक शुभकामनाएँ',
+    greetingEs: 'Feliz Chhath Puja',
+    greetingFr: 'Joyeux Chhath Puja',
+    subMessage: 'Warm sun blessings, devotion, and prosperity to all.',
+    accentHex: '#EA580C',
+    accentStrongHex: '#F59E0B',
+    bannerBgDark: 'rgba(234, 88, 12, 0.24)',
+    bannerBgLight: 'rgba(254, 243, 199, 0.94)',
+    particleType: 'diyas',
+    exactDatesByYear: {
+      2025: '2025-10-27', 2026: '2026-11-15', 2027: '2027-11-04', 2028: '2028-10-23',
+      2029: '2029-11-11', 2030: '2030-11-01', 2031: '2031-11-20', 2032: '2032-11-08',
+      2033: '2033-10-28', 2034: '2034-11-16', 2035: '2035-11-05', 2036: '2036-10-25',
+      2037: '2037-11-13', 2038: '2038-11-02', 2039: '2039-10-23', 2040: '2040-11-10',
+    },
+  },
+  {
+    id: 'childrens-day',
+    name: "Children's Day",
+    greetingEn: "Happy Children's Day",
+    greetingHi: 'बाल दिवस की हार्दिक शुभकामनाएँ',
+    greetingEs: 'Feliz Día del Niño',
+    greetingFr: 'Bonne Journée des Enfants',
+    subMessage: 'Building a cleaner, greener planet for tomorrow’s riders.',
+    accentHex: '#0EA5E9',
+    accentStrongHex: '#EC4899',
+    bannerBgDark: 'rgba(14, 165, 233, 0.22)',
+    bannerBgLight: 'rgba(224, 242, 254, 0.94)',
+    particleType: 'confetti',
+    fixedMonth: 11,
+    fixedDay: 14,
+  },
+  {
+    id: 'guru-nanak-jayanti',
+    name: 'Guru Nanak Jayanti',
+    greetingEn: 'Happy Gurpurab (Guru Nanak Jayanti)',
+    greetingHi: 'गुरु नानक जयंती की हार्दिक शुभकामनाएँ',
+    greetingEs: 'Feliz Gurpurab',
+    greetingFr: 'Joyeux Gurpurab',
+    subMessage: 'May Guru Nanak Dev Ji’s light bring peace and kindness.',
+    accentHex: '#F59E0B',
+    accentStrongHex: '#0284C7',
+    bannerBgDark: 'rgba(245, 158, 11, 0.22)',
+    bannerBgLight: 'rgba(254, 243, 199, 0.95)',
+    particleType: 'stars',
+    exactDatesByYear: {
+      2025: '2025-11-05', 2026: '2026-11-24', 2027: '2027-11-14', 2028: '2028-11-02',
+      2029: '2029-11-21', 2030: '2030-11-10', 2031: '2031-10-30', 2032: '2032-11-18',
+      2033: '2033-11-07', 2034: '2034-11-26', 2035: '2035-11-15', 2036: '2036-11-04',
+      2037: '2037-11-22', 2038: '2038-11-12', 2039: '2039-11-01', 2040: '2040-11-19',
+    },
+  },
+  {
+    id: 'christmas',
+    name: 'Christmas',
+    greetingEn: 'Merry Christmas',
+    greetingHi: 'क्रिसमस की हार्दिक शुभकामनाएँ',
+    greetingEs: 'Feliz Navidad',
+    greetingFr: 'Joyeux Noël',
+    subMessage: 'Sending warmth, joy, and eco-friendly rides this festive season.',
+    accentHex: '#DC2626',
+    accentStrongHex: '#15803D',
+    bannerBgDark: 'rgba(185, 28, 28, 0.22)',
+    bannerBgLight: 'rgba(254, 226, 226, 0.94)',
+    particleType: 'snow',
+    fixedMonth: 12,
+    fixedDay: 25,
+  },
+  {
+    id: 'new-year-eve',
+    name: "New Year's Eve",
+    greetingEn: "Happy New Year's Eve",
+    greetingHi: 'नव वर्ष की पूर्व संध्या की शुभकामनाएँ',
+    greetingEs: 'Feliz Nochevieja',
+    greetingFr: 'Bon Réveillon',
+    subMessage: 'Counting down to a bright, clean electric new year!',
+    accentHex: '#8B5CF6',
+    accentStrongHex: '#F59E0B',
+    bannerBgDark: 'rgba(139, 92, 246, 0.24)',
+    bannerBgLight: 'rgba(237, 233, 254, 0.94)',
+    particleType: 'fireworks',
+    fixedMonth: 12,
+    fixedDay: 31,
+  },
+];
+
+export interface ActiveFestivalState {
+  festival: FestivalDefinition;
+  daysUntil: number;
+  isExactDay: boolean;
+  targetDate: Date;
+  mode: 'exact-day' | 'countdown' | 'preview';
+}
+
+function getFestivalDatesForYear(festival: FestivalDefinition, year: number): Date[] {
+  const out: Date[] = [];
+  if (festival.fixedMonth && festival.fixedDay) {
+    out.push(new Date(year, festival.fixedMonth - 1, festival.fixedDay));
+  }
+  if (festival.exactDatesByYear && festival.exactDatesByYear[year]) {
+    const [y, m, d] = festival.exactDatesByYear[year].split('-').map(Number);
+    out.push(new Date(y, m - 1, d));
+  }
+  return out;
+}
+
+export function resolveActiveFestival(
+  now: Date = new Date(),
+  forcedFestivalId?: string,
+  autoEnabled = true
+): ActiveFestivalState | null {
+  if (forcedFestivalId && forcedFestivalId !== 'auto' && forcedFestivalId !== 'none') {
+    const f = FESTIVALS.find((x) => x.id === forcedFestivalId);
+    if (f) {
+      return {
+        festival: f,
+        daysUntil: 0,
+        isExactDay: true,
+        targetDate: now,
+        mode: 'preview',
+      };
+    }
+  }
+  if (forcedFestivalId === 'none' || !autoEnabled) return null;
+
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const years = [today.getFullYear(), today.getFullYear() + 1];
+
+  let best: ActiveFestivalState | null = null;
+  for (const festival of FESTIVALS) {
+    for (const year of years) {
+      const dates = getFestivalDatesForYear(festival, year);
+      for (const date of dates) {
+        const diffMs = date.getTime() - today.getTime();
+        const daysUntil = Math.round(diffMs / 86400000);
+        if (daysUntil >= 0 && daysUntil <= 5) {
+          if (!best || daysUntil < best.daysUntil) {
+            best = {
+              festival,
+              daysUntil,
+              isExactDay: daysUntil === 0,
+              targetDate: date,
+              mode: daysUntil === 0 ? 'exact-day' : 'countdown',
+            };
+          }
+        }
+      }
+    }
+  }
+  return best;
+}
+
+export function getNextUpcomingFestival(now: Date = new Date()): { festival: FestivalDefinition; daysUntil: number; date: Date } {
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const years = [today.getFullYear(), today.getFullYear() + 1];
+  let best: { festival: FestivalDefinition; daysUntil: number; date: Date } | null = null;
+  for (const festival of FESTIVALS) {
+    for (const year of years) {
+      for (const date of getFestivalDatesForYear(festival, year)) {
+        const daysUntil = Math.round((date.getTime() - today.getTime()) / 86400000);
+        if (daysUntil >= 0 && (!best || daysUntil < best.daysUntil)) {
+          best = { festival, daysUntil, date };
+        }
+      }
+    }
+  }
+  return best || { festival: FESTIVALS[0], daysUntil: 0, date: today };
+}

@@ -1,0 +1,330 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------- Shared Primitives ----------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedSuperAdmin() {
+      return isVerified() && request.auth.token.email == 'rahlrwt@gmail.com';
+    }
+
+    function adminDocPath(uid) {
+      return /databases/$(database)/documents/admins/$(uid);
+    }
+
+    function isSuperAdmin() {
+      return isBootstrappedSuperAdmin() || (
+        isVerified() &&
+        exists(adminDocPath(request.auth.uid)) &&
+        get(adminDocPath(request.auth.uid)).data.role == 'super_admin'
+      );
+    }
+
+    function isEditor() {
+      return isSuperAdmin() || (
+        isVerified() &&
+        exists(adminDocPath(request.auth.uid)) &&
+        get(adminDocPath(request.auth.uid)).data.role in ['super_admin', 'editor']
+      );
+    }
+
+    function isAnalyst() {
+      return isSuperAdmin() || (
+        isVerified() &&
+        exists(adminDocPath(request.auth.uid)) &&
+        get(adminDocPath(request.auth.uid)).data.role in ['super_admin', 'editor', 'analyst']
+      );
+    }
+
+    function isShortString(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    function isStringList(val, maxLen) {
+      return val is list && val.size() <= maxLen && (val.size() == 0 || val[0] is string);
+    }
+
+    // ---------- Entity Validation Blueprints ----------
+    function isValidVehicle(data) {
+      return data.keys().hasAll(['name', 'slug', 'category', 'priceInr', 'rangeKm', 'topSpeedKmh', 'batterySpec', 'imageUrl', 'inStock', 'updatedAt']) &&
+        data.keys().hasOnly(['name', 'slug', 'category', 'tagline', 'priceInr', 'mrpInr', 'onRoadEstimateInr', 'rangeKm', 'topSpeedKmh', 'batterySpec', 'motorWatt', 'chargingHours', 'warrantyYears', 'weightKg', 'runningCostPerKm', 'imageUrl', 'galleryUrls', 'colors', 'highlights', 'licenseRequired', 'inStock', 'featured', 'updatedAt']) &&
+        isShortString(data.name, 80) && data.name.size() >= 2 &&
+        isShortString(data.slug, 80) && data.slug.matches('^[a-z0-9-]+$') &&
+        data.category in ['low-speed', 'high-speed'] &&
+        (!('tagline' in data) || isShortString(data.tagline, 140)) &&
+        data.priceInr is number && data.priceInr >= 10000 && data.priceInr <= 1000000 &&
+        (!('mrpInr' in data) || (data.mrpInr is number && data.mrpInr >= 0 && data.mrpInr <= 1500000)) &&
+        (!('onRoadEstimateInr' in data) || (data.onRoadEstimateInr is number && data.onRoadEstimateInr >= 0 && data.onRoadEstimateInr <= 1200000)) &&
+        data.rangeKm is number && data.rangeKm >= 10 && data.rangeKm <= 500 &&
+        data.topSpeedKmh is number && data.topSpeedKmh >= 10 && data.topSpeedKmh <= 180 &&
+        isShortString(data.batterySpec, 80) &&
+        (!('motorWatt' in data) || (data.motorWatt is number && data.motorWatt >= 100 && data.motorWatt <= 15000)) &&
+        (!('chargingHours' in data) || isShortString(data.chargingHours, 30)) &&
+        (!('warrantyYears' in data) || (data.warrantyYears is number && data.warrantyYears >= 0 && data.warrantyYears <= 15)) &&
+        (!('weightKg' in data) || (data.weightKg is number && data.weightKg >= 10 && data.weightKg <= 400)) &&
+        (!('runningCostPerKm' in data) || (data.runningCostPerKm is number && data.runningCostPerKm >= 0 && data.runningCostPerKm <= 10)) &&
+        isShortString(data.imageUrl, 500) &&
+        (!('galleryUrls' in data) || isStringList(data.galleryUrls, 6)) &&
+        (!('colors' in data) || isStringList(data.colors, 8)) &&
+        (!('highlights' in data) || isStringList(data.highlights, 12)) &&
+        (!('licenseRequired' in data) || data.licenseRequired is bool) &&
+        data.inStock is bool &&
+        (!('featured' in data) || data.featured is bool) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidStation(data) {
+      return data.keys().hasAll(['name', 'address', 'city', 'lat', 'lng', 'chargerType', 'powerKw', 'status', 'updatedAt']) &&
+        data.keys().hasOnly(['name', 'address', 'city', 'lat', 'lng', 'chargerType', 'powerKw', 'connectors', 'hours', 'pricePerKwh', 'amenities', 'status', 'updatedAt']) &&
+        isShortString(data.name, 100) && data.name.size() >= 2 &&
+        isShortString(data.address, 200) &&
+        isShortString(data.city, 60) &&
+        data.lat is number && data.lat >= -90 && data.lat <= 90 &&
+        data.lng is number && data.lng >= -180 && data.lng <= 180 &&
+        data.chargerType in ['Fast DC', 'AC Type 2', '15A Socket', 'Swappable'] &&
+        data.powerKw is number && data.powerKw >= 0 && data.powerKw <= 500 &&
+        (!('connectors' in data) || isStringList(data.connectors, 6)) &&
+        (!('hours' in data) || isShortString(data.hours, 60)) &&
+        (!('pricePerKwh' in data) || (data.pricePerKwh is number && data.pricePerKwh >= 0 && data.pricePerKwh <= 200)) &&
+        (!('amenities' in data) || isStringList(data.amenities, 8)) &&
+        data.status in ['open', 'maintenance', 'busy'] &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidReview(data, stationId) {
+      return data.keys().hasAll(['stationId', 'authorId', 'authorName', 'rating', 'comment', 'createdAt']) &&
+        data.keys().hasOnly(['stationId', 'authorId', 'authorName', 'rating', 'comment', 'createdAt']) &&
+        data.stationId == stationId &&
+        isShortString(data.authorId, 128) &&
+        isShortString(data.authorName, 80) && data.authorName.size() >= 1 &&
+        data.rating is number && data.rating >= 1 && data.rating <= 5 &&
+        isShortString(data.comment, 500) && data.comment.size() >= 2 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidSiteConfig(data) {
+      return data.keys().hasAll(['showroomName', 'address', 'festivalAutoEnabled', 'updatedAt']) &&
+        data.keys().hasOnly(['showroomName', 'brandSubtitle', 'tagline', 'address', 'city', 'phones', 'email', 'whatsappNumber', 'whatsappNumbers', 'hours', 'logoUrl', 'heroImageUrl', 'heroTitle', 'heroSubtitle', 'festivalAutoEnabled', 'forcedFestivalId', 'androidApkUrl', 'iosAppUrl', 'playStoreUrl', 'webAppUrl', 'footerCopyright', 'updatedAt']) &&
+        isShortString(data.showroomName, 100) &&
+        (!('brandSubtitle' in data) || isShortString(data.brandSubtitle, 80)) &&
+        (!('tagline' in data) || isShortString(data.tagline, 160)) &&
+        isShortString(data.address, 220) &&
+        (!('city' in data) || isShortString(data.city, 60)) &&
+        (!('phones' in data) || isStringList(data.phones, 4)) &&
+        (!('email' in data) || isShortString(data.email, 120)) &&
+        (!('whatsappNumber' in data) || isShortString(data.whatsappNumber, 24)) &&
+        (!('whatsappNumbers' in data) || isStringList(data.whatsappNumbers, 6)) &&
+        (!('hours' in data) || isShortString(data.hours, 80)) &&
+        (!('logoUrl' in data) || isShortString(data.logoUrl, 500)) &&
+        (!('heroImageUrl' in data) || isShortString(data.heroImageUrl, 500)) &&
+        (!('heroTitle' in data) || isShortString(data.heroTitle, 120)) &&
+        (!('heroSubtitle' in data) || isShortString(data.heroSubtitle, 280)) &&
+        data.festivalAutoEnabled is bool &&
+        (!('forcedFestivalId' in data) || isShortString(data.forcedFestivalId, 40)) &&
+        (!('androidApkUrl' in data) || isShortString(data.androidApkUrl, 300)) &&
+        (!('iosAppUrl' in data) || isShortString(data.iosAppUrl, 300)) &&
+        (!('playStoreUrl' in data) || isShortString(data.playStoreUrl, 300)) &&
+        (!('webAppUrl' in data) || isShortString(data.webAppUrl, 300)) &&
+        (!('footerCopyright' in data) || isShortString(data.footerCopyright, 160)) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCampaign(data) {
+      return data.keys().hasAll(['title', 'message', 'status', 'impressions', 'clicks', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['title', 'message', 'festivalId', 'scheduledDate', 'status', 'targetLang', 'ctaLabel', 'ctaTarget', 'impressions', 'clicks', 'createdAt', 'updatedAt']) &&
+        isShortString(data.title, 100) && data.title.size() >= 2 &&
+        isShortString(data.message, 300) && data.message.size() >= 2 &&
+        (!('festivalId' in data) || isShortString(data.festivalId, 40)) &&
+        (!('scheduledDate' in data) || isShortString(data.scheduledDate, 20)) &&
+        data.status in ['draft', 'scheduled', 'active', 'sent'] &&
+        (!('targetLang' in data) || data.targetLang in ['all', 'en', 'hi', 'es', 'fr']) &&
+        (!('ctaLabel' in data) || isShortString(data.ctaLabel, 40)) &&
+        (!('ctaTarget' in data) || isShortString(data.ctaTarget, 120)) &&
+        data.impressions is number && data.impressions >= 0 &&
+        data.clicks is number && data.clicks >= 0 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAnalyticsVisit(data) {
+      return data.keys().hasAll(['visitorId', 'dayKey', 'deviceType', 'lang', 'durationSec', 'pagesViewed', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['visitorId', 'dayKey', 'deviceType', 'lang', 'durationSec', 'pagesViewed', 'lastSection', 'createdAt', 'updatedAt']) &&
+        isShortString(data.visitorId, 80) && data.visitorId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        isShortString(data.dayKey, 12) && data.dayKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        data.deviceType in ['mobile', 'tablet', 'desktop'] &&
+        isShortString(data.lang, 8) &&
+        data.durationSec is number && data.durationSec >= 0 && data.durationSec <= 86400 &&
+        data.pagesViewed is number && data.pagesViewed >= 1 && data.pagesViewed <= 200 &&
+        (!('lastSection' in data) || isShortString(data.lastSection, 60)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'role', 'updatedAt']) &&
+        data.keys().hasOnly(['email', 'displayName', 'role', 'updatedAt']) &&
+        isShortString(data.email, 120) &&
+        (!('displayName' in data) || isShortString(data.displayName, 80)) &&
+        data.role in ['super_admin', 'editor', 'analyst'] &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidBooking(data) {
+      return data.keys().hasAll(['customerName', 'phone', 'vehicleName', 'preferredDate', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['customerName', 'phone', 'vehicleName', 'preferredDate', 'notes', 'status', 'createdAt']) &&
+        isShortString(data.customerName, 80) && data.customerName.size() >= 2 &&
+        isShortString(data.phone, 20) && data.phone.size() >= 7 &&
+        isShortString(data.vehicleName, 80) &&
+        isShortString(data.preferredDate, 20) &&
+        (!('notes' in data) || isShortString(data.notes, 240)) &&
+        data.status in ['pending', 'confirmed', 'completed'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidBlockedReviewer(data) {
+      return data.keys().hasAll(['updatedAt']) &&
+        data.keys().hasOnly(['displayName', 'reason', 'updatedAt']) &&
+        (!('displayName' in data) || isShortString(data.displayName, 80)) &&
+        (!('reason' in data) || isShortString(data.reason, 160)) &&
+        data.updatedAt is timestamp;
+    }
+
+    // ---------- Collection Rules ----------
+    match /vehicles/{vehicleId} {
+      allow get: if isValidId(vehicleId);
+      allow list: if resource.data.inStock == true || isEditor() || isAnalyst();
+      allow create: if isValidId(vehicleId) && isValidVehicle(incoming()) && incoming().updatedAt == request.time && isEditor();
+      allow update: if isValidId(vehicleId) && isValidVehicle(incoming()) && incoming().updatedAt == request.time && isEditor();
+      allow delete: if isValidId(vehicleId) && isEditor();
+    }
+
+    match /stations/{stationId} {
+      allow get: if isValidId(stationId);
+      allow list: if resource.data.status in ['open', 'busy', 'maintenance'];
+      allow create: if isValidId(stationId) && isValidStation(incoming()) && incoming().updatedAt == request.time && isEditor();
+      allow update: if isValidId(stationId) && isValidStation(incoming()) && incoming().updatedAt == request.time && isEditor();
+      allow delete: if isValidId(stationId) && isEditor();
+
+      match /reviews/{reviewId} {
+        allow get: if isValidId(stationId) && isValidId(reviewId);
+        allow list: if resource.data.stationId == stationId;
+        allow create: if isVerified() &&
+          isValidId(stationId) &&
+          isValidId(reviewId) &&
+          isValidReview(incoming(), stationId) &&
+          incoming().authorId == request.auth.uid &&
+          incoming().createdAt == request.time &&
+          !exists(/databases/$(database)/documents/blockedReviewers/$(request.auth.uid)) &&
+          exists(/databases/$(database)/documents/stations/$(stationId));
+        allow update: if isVerified() &&
+          isValidId(stationId) &&
+          isValidId(reviewId) &&
+          isValidReview(incoming(), stationId) &&
+          incoming().authorId == existing().authorId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().stationId == existing().stationId &&
+          (existing().authorId == request.auth.uid || isEditor()) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['rating', 'comment']);
+        allow delete: if isVerified() && isValidId(stationId) && isValidId(reviewId) && (existing().authorId == request.auth.uid || isEditor());
+      }
+    }
+
+    match /siteConfig/{configId} {
+      allow get: if isValidId(configId);
+      allow create: if isValidId(configId) && isValidSiteConfig(incoming()) && incoming().updatedAt == request.time && isEditor();
+      allow update: if isValidId(configId) && isValidSiteConfig(incoming()) && incoming().updatedAt == request.time && isEditor();
+      allow delete: if false;
+    }
+
+    match /campaigns/{campaignId} {
+      allow get: if isValidId(campaignId) && (existing().status == 'active' || isAnalyst());
+      allow list: if resource.data.status == 'active' || isAnalyst();
+      allow create: if isValidId(campaignId) && isValidCampaign(incoming()) && incoming().createdAt == request.time && incoming().updatedAt == request.time && isEditor();
+      allow update: if isValidId(campaignId) && isValidCampaign(incoming()) && incoming().createdAt == existing().createdAt && (
+        (isEditor() && incoming().updatedAt == request.time) ||
+        (existing().status == 'active' &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['impressions']) &&
+          incoming().impressions == existing().impressions + 1) ||
+        (existing().status == 'active' &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['clicks']) &&
+          incoming().clicks == existing().clicks + 1)
+      );
+      allow delete: if isValidId(campaignId) && isEditor();
+    }
+
+    match /analyticsVisits/{sessionId} {
+      allow get: if isValidId(sessionId) && isAnalyst();
+      allow list: if isAnalyst();
+      allow create: if isValidId(sessionId) &&
+        isValidAnalyticsVisit(incoming()) &&
+        incoming().durationSec <= 60 &&
+        incoming().pagesViewed == 1 &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(sessionId) &&
+        isValidAnalyticsVisit(incoming()) &&
+        incoming().visitorId == existing().visitorId &&
+        incoming().dayKey == existing().dayKey &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().durationSec >= existing().durationSec &&
+        incoming().pagesViewed >= existing().pagesViewed &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['durationSec', 'pagesViewed', 'lastSection', 'updatedAt']);
+      allow delete: if isValidId(sessionId) && isSuperAdmin();
+    }
+
+    match /admins/{uid} {
+      allow get: if isSignedIn() && isValidId(uid) && (request.auth.uid == uid || isSuperAdmin());
+      allow list: if isSuperAdmin();
+      allow create: if isValidId(uid) && isValidAdminUser(incoming()) && incoming().updatedAt == request.time && isSuperAdmin();
+      allow update: if isValidId(uid) && isValidAdminUser(incoming()) && incoming().updatedAt == request.time && isSuperAdmin();
+      allow delete: if isValidId(uid) && isSuperAdmin();
+    }
+
+    match /bookings/{bookingId} {
+      allow get: if isValidId(bookingId) && isEditor();
+      allow list: if isEditor();
+      allow create: if isValidId(bookingId) &&
+        isValidBooking(incoming()) &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(bookingId) &&
+        isValidBooking(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        isEditor() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes']);
+      allow delete: if isValidId(bookingId) && isSuperAdmin();
+    }
+
+    match /blockedReviewers/{uid} {
+      allow get: if isValidId(uid) && ((isSignedIn() && request.auth.uid == uid) || isEditor());
+      allow list: if isEditor();
+      allow create: if isValidId(uid) && isValidBlockedReviewer(incoming()) && incoming().updatedAt == request.time && isEditor();
+      allow update: if isValidId(uid) && isValidBlockedReviewer(incoming()) && incoming().updatedAt == request.time && isEditor();
+      allow delete: if isValidId(uid) && isEditor();
+    }
+  }
+}
